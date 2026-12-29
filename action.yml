@@ -138,7 +138,7 @@ runs:
         invalidate-paths: ${{ steps.sync-html-s3.outputs.modified-keys }}
         default-root-object: ${{ inputs.cloudfront-default-root-object }}
 
-    - uses: badsyntax/github-action-issue-comment@v0.0.3
+    - uses: badsyntax/github-action-issue-comment@v1.0.2
       name: Comment on Pull Request
       if: github.event_name == 'pull_request' && github.event.action != 'closed'
       with:
@@ -167,7 +167,7 @@ runs:
         aws-region: ${{ inputs.aws-region }}
         prefix: ${{ steps.vars.outputs.prefix }}
 
-    - uses: badsyntax/github-action-issue-comment@v0.0.3
+    - uses: badsyntax/github-action-issue-comment@v1.0.2
       name: Delete comment
       if: github.event_name == 'pull_request' && github.event.action == 'closed' && inputs.delete-preview-site-on-pr-close == 'true'
       with:
